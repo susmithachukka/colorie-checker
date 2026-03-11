@@ -1,0 +1,5 @@
+{
+  "name": "VitalTrack Calorie Counter",
+  "description": "A simple and clean calorie tracking application to manage your daily intake and goals.",
+  "requestFramePermissions": []
+}

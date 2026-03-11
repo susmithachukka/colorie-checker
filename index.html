@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitalTrack | Calorie Counter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body class="bg-[#F5F5F5] text-[#1A1A1A] font-sans min-h-screen">
+    <div id="app" class="max-w-2xl mx-auto px-4 py-12">
+      <!-- Header -->
+      <header class="mb-12 text-center">
+        <h1 class="text-5xl font-light tracking-tight mb-2">VitalTrack</h1>
+        <p class="text-sm uppercase tracking-[0.2em] text-black/40 font-medium">Daily Calorie Intelligence</p>
+      </header>
+
+      <!-- Goal & Stats Card -->
+      <div class="bg-white rounded-[32px] p-8 shadow-sm border border-black/5 mb-8">
+        <div class="grid grid-cols-2 gap-8 mb-8">
+          <div>
+            <label class="block text-[10px] uppercase tracking-wider text-black/40 font-bold mb-1">Daily Goal</label>
+            <div class="flex items-baseline gap-2">
+              <input type="number" id="goal-input" value="2000" class="text-3xl font-light w-24 bg-transparent border-b border-black/10 focus:border-black outline-none transition-colors" />
+              <span class="text-sm text-black/40">kcal</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <label class="block text-[10px] uppercase tracking-wider text-black/40 font-bold mb-1">Remaining</label>
+            <div class="flex items-baseline justify-end gap-2">
+              <span id="remaining-val" class="text-3xl font-light">2000</span>
+              <span class="text-sm text-black/40">kcal</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="relative h-1.5 w-full bg-black/5 rounded-full overflow-hidden mb-2">
+          <div id="progress-bar" class="absolute top-0 left-0 h-full bg-black transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-[10px] uppercase tracking-widest font-bold text-black/30">
+          <span id="consumed-val">0 kcal consumed</span>
+          <span id="percent-val">0%</span>
+        </div>
+      </div>
+
+      <!-- Add Item Form -->
+      <form id="add-form" class="bg-white rounded-[24px] p-6 shadow-sm border border-black/5 mb-8 flex flex-col sm:flex-row gap-4">
+        <div class="flex-1">
+          <input type="text" id="food-name" placeholder="Food item name" required class="w-full px-4 py-3 rounded-xl bg-black/5 border-transparent focus:bg-white focus:border-black/10 outline-none transition-all text-sm" />
+        </div>
+        <div class="w-full sm:w-32">
+          <input type="number" id="food-calories" placeholder="Calories" required class="w-full px-4 py-3 rounded-xl bg-black/5 border-transparent focus:bg-white focus:border-black/10 outline-none transition-all text-sm" />
+        </div>
+        <button type="submit" class="bg-black text-white px-8 py-3 rounded-xl text-sm font-medium hover:bg-black/80 transition-colors cursor-pointer active:scale-95 duration-100">
+          Add
+        </button>
+      </form>
+
+      <!-- Food List -->
+      <div class="space-y-3" id="food-list">
+        <!-- Items will be injected here -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="text-center py-12 opacity-20">
+        <p class="text-sm italic">No entries for today yet.</p>
+      </div>
+    </div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
+
